@@ -12,8 +12,7 @@
 | Fig. 5 和 Table 7，§4.4.3 | LVR 路由秩敏感性与复杂度 | `rank_sensitivity.py` | ECL、Traffic，MS，`H=96`，秩 `{1, 4, 8, 16, 32, 64, 128}`，seed 2025 |
 | Fig. 7，§4.4.5 | 准确率、延迟和显存效率 | `efficiency.py` | ECL，MS，`H=96`，FP32，20 次预热和 100 次计时训练步 |
 
-正文的外生变量缺失实验由
-`../appendix_analysis/appendix_missing_value.py` 实现，对应 Fig. 6。
+正文的外生变量缺失实验由 `missing_value.py` 实现，对应 Fig. 6。
 
 ## 共用文件
 
@@ -42,6 +41,13 @@ CUDA_VISIBLE_DEVICES=0 python experiments/model_analysis/ec_ema_response.py \
 ```bash
 CUDA_VISIBLE_DEVICES=0 python experiments/model_analysis/context_routing.py \
   --dataset Weather --pred_len 96 --seed 2025 --num_windows 20
+```
+
+历史外生变量缺失分析（论文 Fig. 6）：
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python experiments/model_analysis/missing_value.py
+python experiments/appendix_analysis/plot_appendix.py --type missing_value
 ```
 
 路由秩分析（论文 Fig. 5 和 Table 7）：
