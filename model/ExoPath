@@ -168,7 +168,7 @@ class Model(nn.Module):
         self.seq_len = configs.seq_len
         self.pred_len = configs.pred_len
         self.d_model = configs.d_model
-        t_ff = getattr(configs, 't_ff', 0) or (self.d_model * 4)
+        d_ff = getattr(configs, 'd_ff', 0) or (self.d_model * 4)
         
         self.rank = getattr(configs, 'num_groups', 0) or (
             16 if self.C >= 321 else 8 if self.C >= 21 else 4
@@ -190,11 +190,12 @@ class Model(nn.Module):
         # Endogenous Query Gate: jointly gate the residual carrier and query token.
         self.ebt_token = nn.Parameter(torch.ones(1, self.out_dim, self.d_model))
         self.ebg = nn.Sequential(
-            nn.Linear(2 * self.d_model, t_ff), nn.ReLU(),
+            nn.Linear(2 * self.d_model, d_ff),
+            nn.ReLU(),
             nn.Dropout(drop),
-            nn.Linear(t_ff, 2 * self.d_model), nn.Sigmoid()
+            nn.Linear(d_ff, 2 * self.d_model),
+            nn.Sigmoid()
         )
-        
         # Low-rank context router over context entries and conditioned queries.
         self.c_in_router = (self.C + self.out_dim) if self.features == 'M' else (self.exo_dim + self.out_dim)
         self.exo_router = LRER(self.c_in_router, rank=self.rank, dropout=drop)
