@@ -52,7 +52,6 @@ if __name__ == '__main__':
     parser.add_argument('--n_heads', type=int, default=8, help='num of heads')
     parser.add_argument('--e_layers', type=int, default=2, help='num of encoder layers')
     parser.add_argument('--d_layers', type=int, default=1, help='num of decoder layers')
-    parser.add_argument('--d_ff', type=int, default=2048, help='dimension of fcn')
     parser.add_argument('--moving_avg', type=int, default=25, help='window size of moving average')
     parser.add_argument('--factor', type=int, default=1, help='attn factor')
     parser.add_argument('--distil', action='store_false',
@@ -105,7 +104,7 @@ if __name__ == '__main__':
 
     # Augmentation
     parser.add_argument('--augmentation_ratio', type=int, default=0, help="How many times to augment")
-    parser.add_argument('--seed', type=int, default=2024, help="Randomization seed") # 🚀 将 seed 设为接收参数
+    parser.add_argument('--seed', type=int, default=2024, help="Randomization seed")
     parser.add_argument('--jitter', default=False, action="store_true", help="Jitter preset augmentation")
     parser.add_argument('--scaling', default=False, action="store_true", help="Scaling preset augmentation")
     parser.add_argument('--permutation', default=False, action="store_true",
@@ -158,7 +157,12 @@ if __name__ == '__main__':
 
     parser.add_argument('--usenorm', type=int, default=1)
 
-    parser.add_argument('--t_ff', type=int, default=0)
+    parser.add_argument(
+    '--d_ff',
+    type=int,
+    default=0,
+    help='RQG hidden dimension; 0 uses 4*d_model'
+   )
 
     parser.add_argument('--num_groups', type=int, default=0,help=' Low-rank bottleneck rank / group size')
     parser.add_argument(
