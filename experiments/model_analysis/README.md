@@ -14,7 +14,7 @@ checkpoint format. They do not change ExoPath's forecasting implementation.
 | Fig. 7, §4.4.5 | Accuracy, latency, and memory efficiency | `efficiency.py` | ECL, MS, `H=96`, FP32, 20 warm-up iterations and 100 timed training steps |
 
 The main-paper missing-exogenous-value experiment is implemented in
-`../appendix_analysis/appendix_missing_value.py` and produces Fig. 6.
+`missing_value.py` and produces Fig. 6.
 
 ## Shared files
 
@@ -45,6 +45,13 @@ Routing-contribution analysis (paper Fig. 4):
 ```bash
 CUDA_VISIBLE_DEVICES=0 python experiments/model_analysis/context_routing.py \
   --dataset Weather --pred_len 96 --seed 2025 --num_windows 20
+```
+
+Missing historical exogenous-value analysis (paper Fig. 6):
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python experiments/model_analysis/missing_value.py
+python experiments/appendix_analysis/plot_appendix.py --type missing_value
 ```
 
 Routing-rank analysis (paper Fig. 5 and Table 7):
