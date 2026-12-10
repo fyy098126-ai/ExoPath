@@ -150,7 +150,7 @@ def _base_namespace() -> Namespace:
         # below; keep this separate because XLinear's implementation really
         # expects t_ff.
         t_ff=0,
-        num_groups=0,
+        r=0,
         use_dbloss=1,
         dbloss_alpha=0.5,
         dbloss_beta=0.5,
@@ -182,7 +182,7 @@ def dataset_args(name: str, model: str = "ExoPath", rank: Optional[int] = None) 
         args.patience = 20
         args.d_model = 512
         args.d_ff = 1536
-        args.num_groups = 8
+        args.r = 8
         args.batch_size = 8
         args.dropout = 0.5
         args.dbloss_alpha = 0.2
@@ -200,7 +200,7 @@ def dataset_args(name: str, model: str = "ExoPath", rank: Optional[int] = None) 
         args.patience = 7
         args.d_model = 64
         args.d_ff = 2048
-        args.num_groups = 24
+        args.r = 24
         args.batch_size = 24
         args.dropout = 0.05
         args.dbloss_alpha = 0.65
@@ -220,7 +220,7 @@ def dataset_args(name: str, model: str = "ExoPath", rank: Optional[int] = None) 
         args.patience = 10
         args.d_model = 640
         args.d_ff = 4096
-        args.num_groups = 12
+        args.r = 12
         args.batch_size = 8
         args.dropout = 0.5
         args.dbloss_alpha = 0.05
@@ -238,7 +238,7 @@ def dataset_args(name: str, model: str = "ExoPath", rank: Optional[int] = None) 
         args.patience = 15
         args.d_model = 256
         args.d_ff = 5120
-        args.num_groups = 12
+        args.r = 12
         args.batch_size = 192
         args.dropout = 0.15
         args.dbloss_alpha = 0.65
@@ -256,7 +256,7 @@ def dataset_args(name: str, model: str = "ExoPath", rank: Optional[int] = None) 
         args.patience = 10
         args.d_model = 640
         args.d_ff = 4096
-        args.num_groups = 24
+        args.r = 24
         args.batch_size = 32
         args.dropout = 0.45
         args.dbloss_alpha = 0.05
@@ -274,7 +274,7 @@ def dataset_args(name: str, model: str = "ExoPath", rank: Optional[int] = None) 
         args.patience = 5
         args.d_model = 64
         args.d_ff = 2048
-        args.num_groups = 21
+        args.r = 21
         args.batch_size = 160
         args.dropout = 0.1
         args.dbloss_alpha = 0.4
@@ -294,7 +294,7 @@ def dataset_args(name: str, model: str = "ExoPath", rank: Optional[int] = None) 
         args.d_ff = 5120
         # Paper operating point for ECL-MS/96. Keep this synchronized with
         # script_val/exogenous_forecast/ECL/electricity_MS_96.sh.
-        args.num_groups = 32
+        args.r = 32
         args.batch_size = 8
         args.dropout = 0.1
         args.dbloss_alpha = 0.3
@@ -315,7 +315,7 @@ def dataset_args(name: str, model: str = "ExoPath", rank: Optional[int] = None) 
         args.patience = 10
         args.d_model = 192
         args.d_ff = 64
-        args.num_groups = 16
+        args.r = 16
         args.batch_size = 8
         args.dropout = 0.05
         args.dbloss_alpha = 0.85
@@ -335,7 +335,7 @@ def dataset_args(name: str, model: str = "ExoPath", rank: Optional[int] = None) 
         args.patience = 15
         args.d_model = 640
         args.d_ff = 1024
-        args.num_groups = 16
+        args.r = 16
         args.batch_size = 16
         args.dropout = 0.25
         args.dbloss_alpha = 0.6
@@ -344,7 +344,7 @@ def dataset_args(name: str, model: str = "ExoPath", rank: Optional[int] = None) 
         raise ValueError(f"Unknown model-analysis dataset: {name}")
 
     if rank is not None:
-        args.num_groups = int(rank)
+        args.r = int(rank)
     args.seed = SEED
     args.device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     return args
@@ -543,7 +543,7 @@ def baseline_args(
         args.dbloss_alpha = 0.3
         args.dbloss_beta = 0.4
 
-        args.num_groups = 32
+        args.r = 32
 
         args.figure8_retrain = False
 
