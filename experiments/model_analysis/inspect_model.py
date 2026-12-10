@@ -106,10 +106,10 @@ its checkpoint after reporting.
 ## Verified dimensions
 
 - DE: `enc_in={de_args.enc_in}`, endogenous outputs `{de_model.out_dim}`, exogenous channels `{de_model.exo_dim}`.
-- Weather: `enc_in={weather_args.enc_in}`, `C_router={weather_model.c_in_router}`, configured rank `{weather_args.num_groups}`, effective rank `{weather_model.exo_router.rank}`.
-- ECL: `enc_in={ecl_args.enc_in}`, `C_router={ecl_model.c_in_router}`, configured rank `{ecl_args.num_groups}`, effective rank `{ecl_model.exo_router.rank}`.
-- Traffic: `enc_in={traffic_args.enc_in}`, `C_router={traffic_model.c_in_router}`, configured rank `{traffic_args.num_groups}`, effective rank `{traffic_model.exo_router.rank}`.
-- Routing rank is controlled by the existing command/config field `num_groups`; the model applies `min(num_groups, C_router)`.
+- Weather: `enc_in={weather_args.enc_in}`, `C_router={weather_model.c_in_router}`, configured rank `{weather_args.r}`, effective rank `{weather_model.exo_router.rank}`.
+- ECL: `enc_in={ecl_args.enc_in}`, `C_router={ecl_model.c_in_router}`, configured rank `{ecl_args.r}`, effective rank `{ecl_model.exo_router.rank}`.
+- Traffic: `enc_in={traffic_args.enc_in}`, `C_router={traffic_model.c_in_router}`, configured rank `{traffic_args.r}`, effective rank `{traffic_model.exo_router.rank}`.
+- Routing rank is controlled by the existing command/config field `r`; the model applies `min(r, C_router)`.
 
 ## Weather variable provenance
 
