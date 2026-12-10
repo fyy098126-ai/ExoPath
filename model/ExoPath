@@ -170,7 +170,7 @@ class Model(nn.Module):
         self.d_model = configs.d_model
         d_ff = getattr(configs, 'd_ff', 0) or (self.d_model * 4)
         
-        self.rank = getattr(configs, 'num_groups', 0) or (
+        self.rank = getattr(configs, 'r', 0) or (
             16 if self.C >= 321 else 8 if self.C >= 21 else 4
         )
         drop = getattr(configs, 'dropout', 0.1)
