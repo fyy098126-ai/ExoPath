@@ -164,7 +164,7 @@ if __name__ == '__main__':
     help='RQG hidden dimension; 0 uses 4*d_model'
    )
 
-    parser.add_argument('--num_groups', type=int, default=0,help=' Low-rank bottleneck rank / group size')
+    parser.add_argument('--r', type=int, default=0, help='Low-rank context-router rank; 0 uses the model default')
     parser.add_argument(
         '--router_prior_rank',
         type=int,
