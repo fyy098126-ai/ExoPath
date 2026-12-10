@@ -74,7 +74,7 @@ bash scripts/long_term_forecast/ETTh1/ETTh1_M_96.sh
 The repository provides 29 `MS` and 28 `M` configurations in `scripts/`.
 Adjust the GPU settings before execution. The main arguments are
 `--seq_len` (lookback length), `--pred_len` (forecast horizon),
-`--d_model` (latent dimension), and `--num_groups` (router bottleneck width).
+`--d_model` (latent dimension), and `--r` (low-rank context-router rank).
 
 Training uses Adam and DBLoss by default. DBLoss combines losses on the
 decomposed residual and trend components; set `--use_dbloss 0` to use MSE.
