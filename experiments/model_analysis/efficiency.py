@@ -1154,7 +1154,7 @@ def _row_from_run(
 
         "routing_rank": (
             int(
-                args.num_groups
+                args.r
             )
             if args.model == "ExoPath"
             else np.nan
