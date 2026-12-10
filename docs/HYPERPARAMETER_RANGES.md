@@ -24,10 +24,9 @@ The following table reports the minimum and maximum values observed in the exper
 | `dbloss_beta` | `0` | `0.95` | Continuous-valued |
 | `d_model` | `16` | `768` | Integer-valued; bounds only |
 | `d_ff` | `0` | `6144` | `0` activates the automatic dimension rule |
-| `num_groups` | `2` | `256` | Integer-valued; bounds only |
+| `r` | `2` | `256` | Integer-valued; bounds only |
 | `batch_size` | `4` | `512` | Integer-valued; bounds only |
 | `patience` | `3` | `20` | Integer-valued; bounds only |
-| `e_layers` | `2` | `5` | Effective values: parser default `2`, one script overrides it to `5` |
 
 ## Observed values of continuous-valued parameters
 
