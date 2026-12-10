@@ -171,13 +171,7 @@ if __name__ == '__main__':
         default=4,
         help='Rank of the shared template in ExoPathGlobalLocal'
     )
-    parser.add_argument(
-        '--router_branch_mode',
-        type=str,
-        default='both',
-        choices=['both', 'shared_only', 'local_only'],
-        help='Routing branches enabled in ExoPathGlobalLocal'
-    )
+
     parser.add_argument(
         '--ablation_mode',
         type=str,
@@ -190,7 +184,6 @@ if __name__ == '__main__':
             'wo_router',
             'trend_only_route',
             'symmetric_route',
-            'wo_origin',
         ],
         help='Core ablation mode for ExoPath'
     )
