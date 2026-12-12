@@ -165,12 +165,6 @@ if __name__ == '__main__':
    )
 
     parser.add_argument('--r', type=int, default=0, help='Low-rank context-router rank; 0 uses the model default')
-    parser.add_argument(
-        '--router_prior_rank',
-        type=int,
-        default=4,
-        help='Rank of the shared template in ExoPathGlobalLocal'
-    )
 
     parser.add_argument(
         '--ablation_mode',
@@ -178,14 +172,24 @@ if __name__ == '__main__':
         default='full',
         choices=[
             'full',
-            'fixed_ema',
+            'learnable_exo_ema',
+            'target_conditioned_ema',
+            'learnable_ema',
             'wo_decomp',
             'wo_ebg',
             'wo_router',
             'trend_only_route',
             'symmetric_route',
+            'learnable_branch_alloc',
+            'wo_origin',
         ],
-        help='Core ablation mode for ExoPath'
+        help=(
+            'ExoPath ablation mode: Full; Learnable EMA; Learnable '
+            'Exogenous EMA; Target-Conditioned EMA; w/o Explicit '
+            'Decomposition; w/o RQG; w/o LVR; Trend-Only Routing; '
+            'Symmetric Routing; Learnable Branch Allocation; or '
+            'w/o Direct Residual.'
+        )
     )
 
     parser.add_argument('--use_dbloss', type=int, default=1, help='1 to use DBLoss, 0 to use MSELoss')
