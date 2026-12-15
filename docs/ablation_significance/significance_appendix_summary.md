@@ -1,0 +1,28 @@
+# Appendix significance summary
+
+This compact table is intended for an appendix. It reports the number of
+complete Full-versus-variant comparisons and the range of Holm-adjusted q-values
+within each dataset/mode. The underlying per-variant values are in
+`selected_paired_t_significance.csv`.
+
+Each comparison uses three paired seed-level observations (2024, 2025 and
+2026). For long-term forecasting, the four horizons are averaged within each
+seed before testing. Tests are two-sided paired t-tests with df=2; Holm
+correction is applied separately to MSE and MAE within each dataset/mode.
+
+| Group | Dataset/mode | Comparisons | MSE significant | MSE Holm q range | MAE significant | MAE Holm q range |
+|---|---|---:|---:|---:|---:|---:|
+| Decomposition | ECL-MS | 4/4 | 4/4 | 0.000853–0.013925 | 4/4 | 0.002041–0.029475 |
+| Decomposition | FR-MS | 4/4 | 4/4 | 0.004936–0.021021 | 4/4 | 0.030451–0.030451 |
+| Residual/routing | ECL-M | 6/6 | 6/6 | 0.001263–0.005937 | 6/6 | 0.001129–0.025722 |
+| Residual/routing | ETTh1-M | 6/6 | 6/6 | 0.002920–0.019665 | 6/6 | 0.000716–0.003045 |
+| Residual/routing | Traffic-M | 6/6 | 6/6 | 0.000579–0.015014 | 6/6 | 0.000236–0.010483 |
+| Residual/routing | ECL-MS | 6/6 | 6/6 | 0.001985–0.041204 | 6/6 | 0.010822–0.013375 |
+| Residual/routing | FR-MS | 6/6 | 6/6 | 0.012326–0.036816 | 6/6 | 0.000175–0.009986 |
+| XLinear | ECL-MS | 3/3 | 3/3 | 0.000493–0.001149 | 3/3 | 0.008019–0.049684 |
+| XLinear | FR-MS | 3/3 | 3/3 | 0.002001–0.031550 | 3/3 | 0.016321–0.031447 |
+| XLinear | NP-MS | 3/3 | 3/3 | 0.028050–0.028050 | 3/3 | 0.001304–0.007592 |
+
+The decomposition ECL-M, ETTh1-M and Traffic-M families are incomplete because
+the three EMA variants do not have all three seeds; they are not tested and are
+not counted as non-significant.
