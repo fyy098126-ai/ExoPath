@@ -5,13 +5,13 @@
 Place this directory in the public ExoPath repository at:
 
 ```text
-response/final_matrix/results/ablation_public_release/
+docs/ablation_significance/
 ```
 
 The corresponding local directory is:
 
 ```text
-/home/mlc8/fy/ExoPath/response/final_matrix/results/ablation_public_release/
+/home/mlc8/fy/ExoPath/docs/ablation_significance/
 ```
 
 This is an independent release copy assembled from
@@ -42,19 +42,21 @@ records, raw per-task CSVs, training logs, checkpoints, or batch scripts.
 - Differences are defined as `Full - Variant`.
 - Holm correction is applied separately to MSE and MAE; `Holm q < 0.05` is
   considered significant.
-- Incomplete three-seed combinations are not tested and no p-values are imputed.
+- A variant without all three seeds is omitted from testing and no p-values are
+  imputed; other complete variants in the same dataset/mode are still tested.
 
 ## Summary statistics
 
-The public results contain 47 complete comparisons:
+The public results contain 50 complete comparisons:
 
 | Group | Complete comparisons | MSE significant after Holm | MAE significant after Holm |
 |---|---:|---:|---:|
-| Decomposition | 8 | 8/8 | 8/8 |
+| Decomposition | 11 | 11/11 | 11/11 |
 | Residual/routing | 30 | 30/30 | 30/30 |
 | XLinear | 9 | 9/9 | 9/9 |
-| Total | 47 | 47/47 | 47/47 |
+| Total | 50 | 50/50 | 50/50 |
 
 The decomposition EMA variants for ECL-M, ETTh1-M, and Traffic-M do not have
-complete three-seed pairs. They are therefore omitted from the significance
-tables rather than interpreted as non-significant.
+complete three-seed pairs and are therefore omitted. The complete
+`w/o Explicit Decomposition` comparisons for those three M settings are still
+tested individually, and all three comparisons are significant for both metrics.
