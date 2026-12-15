@@ -7,11 +7,16 @@ within each dataset/mode. The underlying per-variant values are in
 
 Each comparison uses three paired seed-level observations (2024, 2025 and
 2026). For long-term forecasting, the four horizons are averaged within each
-seed before testing. Tests are two-sided paired t-tests with df=2; Holm
-correction is applied separately to MSE and MAE within each dataset/mode.
+seed before testing. Tests are two-sided paired t-tests with df=2. Holm
+correction is applied separately to MSE and MAE across the complete variant
+comparisons available for each dataset/mode; incomplete variants are omitted
+without imputing p-values.
 
 | Group | Dataset/mode | Comparisons | MSE significant | MSE Holm q range | MAE significant | MAE Holm q range |
 |---|---|---:|---:|---:|---:|---:|
+| Decomposition | ECL-M | 1/1 | 1/1 | 0.001394–0.001394 | 1/1 | 0.012158–0.012158 |
+| Decomposition | ETTh1-M | 1/1 | 1/1 | 0.028121–0.028121 | 1/1 | 0.000072–0.000072 |
+| Decomposition | Traffic-M | 1/1 | 1/1 | 0.042484–0.042484 | 1/1 | 0.003769–0.003769 |
 | Decomposition | ECL-MS | 4/4 | 4/4 | 0.000853–0.013925 | 4/4 | 0.002041–0.029475 |
 | Decomposition | FR-MS | 4/4 | 4/4 | 0.004936–0.021021 | 4/4 | 0.030451–0.030451 |
 | Residual/routing | ECL-M | 6/6 | 6/6 | 0.001263–0.005937 | 6/6 | 0.001129–0.025722 |
@@ -23,6 +28,7 @@ correction is applied separately to MSE and MAE within each dataset/mode.
 | XLinear | FR-MS | 3/3 | 3/3 | 0.002001–0.031550 | 3/3 | 0.016321–0.031447 |
 | XLinear | NP-MS | 3/3 | 3/3 | 0.028050–0.028050 | 3/3 | 0.001304–0.007592 |
 
-The decomposition ECL-M, ETTh1-M and Traffic-M families are incomplete because
-the three EMA variants do not have all three seeds; they are not tested and are
-not counted as non-significant.
+There are 50 complete comparisons in total. The decomposition EMA variants for
+ECL-M, ETTh1-M and Traffic-M remain incomplete and are omitted; the complete
+`w/o Explicit Decomposition` comparisons for those three M settings are tested
+and reported above.
