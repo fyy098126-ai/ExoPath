@@ -1,21 +1,5 @@
 # ExoPath Ablation Significance Results
 
-## Location in the public repository
-
-Place this directory in the public ExoPath repository at:
-
-```text
-docs/ablation_significance/
-```
-
-The corresponding local directory is:
-
-```text
-/home/mlc8/fy/ExoPath/docs/ablation_significance/
-```
-
-This is an independent release copy assembled from
-`results/ablation_summaries/`; the source directory is not modified.
 
 ## Files included in this release
 
