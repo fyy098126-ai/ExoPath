@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Safely archive existing seed-2025 checkpoints for mechanism analysis.
+
+This utility never trains, deletes, or modifies a source checkpoint.  It copies
+only explicitly identified, provenance-backed checkpoints into the retained
+area, verifies the copied file with ``torch.load(map_location='cpu')``, and
+writes a manifest containing source/archive paths, hashes, and provenance.
+Missing or ambiguous checkpoints are recorded as missing rather than guessed.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+
+import torch
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "results" / "model_analysis" / "retained_checkpoints"
+
+# These are exact seed-2025 Full ExoPath runs with provenance in the existing
+# objective/lookback CSVs.  EPF markets without an unambiguous Full checkpoint
+# are deliberately not substituted with missing-value or d_model runs.
+CANDIDATES = [
+    ("ECL", "MS", 96, 96, "full", 2025,
+     ROOT / "results/appendix_analysis/checkpoints/appendix_training_objective/ecl/long_term_forecast_electricity_MS_96_96_ExoPath_objective_dbloss_seed2025_sl96_pl96_0_training_objective_analysis/checkpoint.pth",
+     ROOT / "results/appendix_analysis/training_objective_multihorizon_seed2025.csv",
+     ROOT / "script_val/exogenous_forecast/ECL/electricity_MS_96.sh"),
+    ("Traffic", "MS", 96, 96, "full", 2025,
+     ROOT / "results/appendix_analysis/checkpoints/appendix_training_objective/traffic/long_term_forecast_traffic_MS_96_96_ExoPath_objective_dbloss_seed2025_sl96_pl96_0_training_objective_analysis/checkpoint.pth",
+     ROOT / "results/appendix_analysis/training_objective_multihorizon_seed2025.csv",
+     ROOT / "script_val/exogenous_forecast/Traffic/traffic_MS_96.sh"),
+    ("Weather", "MS", 96, 96, "full", 2025,
+     ROOT / "results/appendix_analysis/checkpoints/appendix_training_objective/weather/long_term_forecast_weather_MS_96_96_ExoPath_objective_dbloss_seed2025_sl96_pl96_0_training_objective_analysis/checkpoint.pth",
+     ROOT / "results/appendix_analysis/training_objective_analysis_seed2025.csv",
+     ROOT / "script_val/exogenous_forecast/Weather/weather_MS_96.sh"),
+    ("ETTh1", "MS", 96, 96, "full", 2025,
+     ROOT / "results/appendix_analysis/checkpoints/appendix_lookback/etth1/exopath/long_term_forecast_ETTh1_MS_sl96_pl96_ExoPath_seed2025_sl96_pl96_0_lookback_generalization/checkpoint.pth",
+     ROOT / "results/appendix_analysis/lookback_generalization_multimodel_seed2025.csv",
+     ROOT / "script_val/exogenous_forecast/ETTh1/ETTh1_MS_96.sh"),
+    ("DE", "MS", 168, 24, "full", 2025,
+     ROOT / "results/model_analysis/checkpoints/long_term_forecast_DE_MS_168_24_sl168_pl24_0_model_analysis_ec_ema_seed2025/checkpoint.pth",
+     ROOT / "results/appendix_analysis/training_objective_analysis_seed2025.csv",
+     ROOT / "script_val/exogenous_forecast/EPF/DE_MS_24.sh"),
+]
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    rows = []
+    stamp = datetime.now(timezone.utc).isoformat()
+    for dataset, features, seq_len, pred_len, variant, seed, source, provenance, config_script in CANDIDATES:
+        rel = Path(dataset) / features / f"L{seq_len}_H{pred_len}" / variant / f"seed{seed}" / "run_seed2025"
+        dest = OUT / rel / "checkpoint.pth"
+        row = {
+            "dataset": dataset, "features": features, "seq_len": seq_len,
+            "pred_len": pred_len, "variant": variant, "seed": seed,
+            "source_path": str(source), "archive_path": str(dest),
+            "provenance_csv": str(provenance), "status": "missing",
+            "config_script": str(config_script),
+            "log_path": "results/appendix_analysis/logs/run_to_run_stability/DE_MS_168_24_seed2025.log" if dataset == "DE" else "",
+            "source_sha256": "", "archive_sha256": "", "cpu_load": "not_checked",
+            "archived_at_utc": stamp,
+        }
+        if not source.is_file():
+            rows.append(row)
+            print(f"[MISSING] {dataset} {features} L={seq_len} H={pred_len}: {source}")
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        src_hash = sha256(source)
+        # copy2 preserves timestamps and is non-destructive to the source.
+        shutil.copy2(source, dest)
+        dst_hash = sha256(dest)
+        try:
+            obj = torch.load(dest, map_location="cpu", weights_only=False)
+            if not isinstance(obj, dict) or not obj:
+                raise ValueError(f"unexpected checkpoint object: {type(obj).__name__}")
+            cpu_status = "ok"
+        except Exception as exc:  # keep the archive; report verification failure
+            cpu_status = f"failed:{type(exc).__name__}:{exc}"
+        row.update({"status": "archived", "source_sha256": src_hash,
+                    "archive_sha256": dst_hash, "cpu_load": cpu_status})
+        rows.append(row)
+        print(f"[ARCHIVED] {dataset} {features} L={seq_len} H={pred_len} -> {dest} ({cpu_status})")
+
+    manifest = OUT / "manifest_seed2025.csv"
+    with manifest.open("w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"[MANIFEST] {manifest}")
+
+
+if __name__ == "__main__":
+    main()
