@@ -26,7 +26,7 @@ The candidate lists aggregate the datasets and prediction horizons covered by th
 
 ### EC-EMA initialization
 
-The EC-EMA parameters are initialized in `model/ExoPath` rather than passed as command-line arguments in the shell scripts.
+The EC-EMA parameters are initialized in `models/ExoPath.py` rather than passed as command-line arguments in the shell scripts.
 
 | Paper symbol | Implementation parameter | Initial value | Implementation detail |
 |---|---|---:|---|
