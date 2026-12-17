@@ -71,7 +71,7 @@ bash scripts/exogenous_forecast/ETTh1/ETTh1_MS_96.sh
 bash scripts/long_term_forecast/ETTh1/ETTh1_M_96.sh
 ```
 
-The repository provides 29 `MS` and 28 `M` configurations in `scripts/`.
+The repository provides 33 `MS` and 28 `M` configurations in `scripts/`.
 Adjust the GPU settings before execution. The main arguments are
 `--seq_len` (lookback length), `--pred_len` (forecast horizon),
 `--d_model` (latent dimension), and `--r` (low-rank context-router rank).
