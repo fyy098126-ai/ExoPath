@@ -44,7 +44,7 @@ The following values are also specified in the released scripts.
 | `weight_decay` | `[0, 1e-8, 3e-8, 1e-7, 1.3587991900751026e-7, 1.6559332201358813e-7, 2.620800401732645e-7, 3e-7, 1e-6, 3e-6, 3.0976471037790353e-6]` | Exact distinct values. |
 | DBLoss smoothing factor (`dbloss_alpha`) | `[0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.95]` | Exact distinct values. |
 | DBLoss balancing factor (`dbloss_beta`) | `[0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.95]` | Exact distinct values. |
-| Early-stopping patience (`patience`) | `3–20` | Integer-valued range used in the scripts. |
+| Early-stopping patience (`patience`) | `[3, 5, 7, 10, 15, 20]` | Exact distinct values used in the released scripts. |
 
 ## Forecasting and training settings
 
