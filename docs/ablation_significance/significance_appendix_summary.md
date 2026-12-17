@@ -24,10 +24,8 @@ without imputing p-values.
 | Residual/routing | Traffic-M | 6/6 | 6/6 | 0.000579–0.015014 | 6/6 | 0.000236–0.010483 |
 | Residual/routing | ECL-MS | 6/6 | 6/6 | 0.001985–0.041204 | 6/6 | 0.010822–0.013375 |
 | Residual/routing | FR-MS | 6/6 | 6/6 | 0.012326–0.036816 | 6/6 | 0.000175–0.009986 |
-| XLinear | ECL-MS | 3/3 | 3/3 | 0.000493–0.001149 | 3/3 | 0.008019–0.049684 |
+| XLinear | ECL-MS | 3/3 | 3/3 | 0.000493–0.001045 | 3/3 | 0.008019–0.049684 |
 | XLinear | FR-MS | 3/3 | 3/3 | 0.002001–0.031550 | 3/3 | 0.016321–0.031447 |
 | XLinear | NP-MS | 3/3 | 3/3 | 0.028050–0.028050 | 3/3 | 0.001304–0.007592 |
 
-There are 50 complete comparisons in total.  The three EMA controls are evaluated only under MS, whereas the explicit decomposition ablation is evaluated under both MS and M.; the complete
-`w/o Explicit Decomposition` comparisons for those three M settings are tested
-and reported above.
+There are 50 complete comparisons in total. The three EMA controls are evaluated only under MS, whereas the explicit decomposition ablation is evaluated under both MS and M.
