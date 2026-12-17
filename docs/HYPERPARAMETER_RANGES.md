@@ -17,7 +17,7 @@ The candidate lists aggregate the datasets and prediction horizons covered by th
 
 | Parameter | Values used in the released configurations | Notes |
 |---|---|---|
-| Low-rank routing rank (`r`) | `[2, 4, 6, 8, 12, 16, 24, 32, 64, 256]` | Scripts that omit `--r` use the model's channel-dependent default (4, 8, or 16). The router applies `min(r, c_in_router)` as its effective rank. |
+| Low-rank routing rank (`r`) | `[2, 3, 4, 6, 8, 12, 16, 21, 24, 32, 48, 64, 96, 128, 192,  256]` | Scripts that omit `--r` use the model's channel-dependent default (4, 8, or 16). The router applies `min(r, c_in_router)` as its effective rank. |
 | Model dimension (`d_model`) | `[16, 48, 64, 96, 192, 256, 320, 384, 448, 512, 640, 768]` | Integer-valued candidates. |
 | RQG hidden dimension (`d_ff`) | `[0, 64, 128, 256, 384, 512, 768, 1024, 1536, 2048, 3072, 4096, 5120, 6144]` | `0` activates the automatic rule `d_ff = 4 * d_model`. |
 | Dropout (`dropout`) | `[0, 0.05, 0.10, 0.15, 0.175, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80]` | Equivalent floating-point representations are normalized (e.g., `0.15000000000000002` is listed as `0.15`). |
