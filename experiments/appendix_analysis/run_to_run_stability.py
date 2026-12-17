@@ -44,7 +44,7 @@ from experiments.appendix_analysis.sensitivity_protocol import (  # noqa: E402
 
 
 SEEDS = (2021, 2022, 2023, 2024, 2025)
-SCRIPT_ROOT = REPO_ROOT / "script_val" / "exogenous_forecast"
+SCRIPT_ROOT = REPO_ROOT / "scripts" / "exogenous_forecast"
 DEFAULT_SCRIPTS = tuple(
     path.relative_to(REPO_ROOT)
     for path in sorted(SCRIPT_ROOT.rglob("*_MS_*.sh"), key=lambda item: item.as_posix())
