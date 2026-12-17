@@ -67,5 +67,5 @@ The following values are also specified in the released scripts.
 
 - [MS experiment scripts](../scripts/exogenous_forecast/)
 - [M experiment scripts](../scripts/long_term_forecast/)
-- [Model implementation and EC-EMA initialization](../model/ExoPath)
+- [Model implementation and EC-EMA initialization](../models/ExoPath.py)
 - [Argument definitions in run.py](../run.py)
