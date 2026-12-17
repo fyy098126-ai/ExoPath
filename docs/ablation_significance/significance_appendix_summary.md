@@ -28,7 +28,6 @@ without imputing p-values.
 | XLinear | FR-MS | 3/3 | 3/3 | 0.002001–0.031550 | 3/3 | 0.016321–0.031447 |
 | XLinear | NP-MS | 3/3 | 3/3 | 0.028050–0.028050 | 3/3 | 0.001304–0.007592 |
 
-There are 50 complete comparisons in total. The decomposition EMA variants for
-ECL-M, ETTh1-M and Traffic-M remain incomplete and are omitted; the complete
+There are 50 complete comparisons in total.  The three EMA controls are evaluated only under MS, whereas the explicit decomposition ablation is evaluated under both MS and M.; the complete
 `w/o Explicit Decomposition` comparisons for those three M settings are tested
 and reported above.
